@@ -1,0 +1,146 @@
+ * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+ :root{
+    --color-grean:#22c55e ;
+    --color-background-green:#D0EFDA ;
+    --color-orange:#f59e0b;
+    --color-background-orange:#F9D3A5;
+    --color-blue:blue;
+    --color-text-header-blue:#0B76EF;
+    --color-lightblue:#BAD9FF;
+    --color-darkblue:#6366f1;
+    --linaer-gradein:linear-gradient(to right,blue , rgb(133, 210, 255));
+}
+body {
+  background: #f4f7fb;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.login-wrapper {
+  width: 1100px;
+  height: 600px;
+  background: #fff;
+  display: flex;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+}
+
+
+.login-form {
+  width: 50%;
+  padding: 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.app-name {
+  font-size: 14px;
+  color: #4a6cff;
+  margin-bottom: 20px;
+}
+
+.login-form h1 {
+  font-size: 34px;
+  margin-bottom: 10px;
+}
+
+.login-form p {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 30px;
+}
+
+.login-form a {
+  color: #4a6cff;
+  text-decoration: none;
+}
+
+
+.login-form input[type="email"],
+.login-form input[type="password"] {
+  width: 100%;
+  padding: 14px 16px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  border: 1px solid #ddd;
+  font-size: 15px;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.login-btn {
+  width: 100%;
+  padding: 15px;
+  background: linear-gradient(90deg, #4a6cff, #2f49ff);
+  border: none;
+  color: #fff;
+  font-size: 16px;
+  border-radius: 30px;
+  cursor: pointer;
+}
+.login-image {
+  width: 50%;
+  background-image: url(5.jpeg);
+  background-size: cover;
+  background-position: center;
+}
+
+@media (max-width: 768px) {
+
+  body {
+    padding: 20px;
+    height: auto;
+  }
+
+  .login-wrapper {
+    width: 100%;
+    height: auto;
+    flex-direction: column;
+    border-radius: 16px;
+  }
+
+  .login-form {
+    width: 100%;
+    padding: 40px 25px;
+  }
+
+  .login-form h1 {
+    font-size: 26px;
+  }
+
+  .login-form p {
+    margin-bottom: 20px;
+  }
+
+  .options {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .login-image {
+    display: none;
+  }
+}

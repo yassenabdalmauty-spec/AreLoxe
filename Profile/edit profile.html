@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Profile</title>
+  <link rel="stylesheet" href="edit profile.css">
+</head>
+<body>
+<div class="profile">
+  <div class="header"></div>
+  <a href="profile.html" class="back">← Back</a>
+  <div class="profile-img">
+    <img id="profilePic" src="ali.jpeg" alt="">
+    <label for="uploadPhoto" class="camera">📷</label>
+    <input type="file" id="uploadPhoto" accept="image/*" hidden>
+  </div>
+  <h2>Edit Profile</h2>
+  <form class="form">
+    <div class="row">
+      <input type="text" id="firstName" placeholder="First name">
+      <input type="text" id="lastName" placeholder="Last name">
+    </div>
+    <textarea id="bio" placeholder="Bio"></textarea>
+    <div class="buttons">
+      <a href="profile.html" class="btn">Cancel</a>
+      <button class="btn primary">Save changes</button>
+    </div>
+  </form>
+</div>
+<script src="edit-profile.js"></script>
+</body>
+</html>
