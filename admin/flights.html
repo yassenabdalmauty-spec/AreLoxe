@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Flights | Airline Admin</title>
+  <link rel="stylesheet" href="flights.css">
+</head>
+
+<body>
+
+  <div class="dashboard">
+
+    <div class="sidebar">
+<div class="logo">
+        ✈️ <span>Airline Admin</span>
+      </div>
+      <ul class="menu">
+        <a href="Dashboard.html">
+          <li>Dashboard</li>
+        </a>
+        <li class="active"> Flights</li>
+        <a href="Passengers.html">
+          <li>Passengers</li>
+        </a>
+        <a href="Analytics.html">
+          <li>Analytics</li>
+        </a>
+        <a href="booking.html">
+
+          <a href="booking.html">
+            <li>Booking</li>
+          </a>
+        </a>
+        <li>Settings</li>
+      </ul>
+
+      <div class="admin">
+        <h1>👨🏻</h1>
+        <div>
+          <strong>Admin</strong>
+          <p>admin@gmail.com</p>
+          <a href="../login/log in.html">logout</a>
+        </div>
+      </div>
+    </div>
+    <main class="main">
+
+      <div class="top">
+        <div>
+          <h2>Flights</h2>
+          <p>Manage your airline flight bookings now.</p>
+        </div>
+      </div>
+
+      <div class="filters">
+        <select>
+          <option>All Flights</option>
+        </select>
+        <select>
+          <option>Departure</option>
+        </select>
+        <select>
+          <option>Destination</option>
+        </select>
+
+        <input type="text" placeholder="Search">
+        <button class="search-btn">Search</button>
+        <button class="add-btn">+ Add New Flight</button>
+      </div>
+
+      <div class="table-box">
+        <table>
+          <thead>
+            <tr>
+              <th>Flight No.</th>
+              <th>Airline</th>
+              <th>Route</th>
+              <th>Departure</th>
+              <th>Arrival</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>QR102</td>
+              <td>Qatar Airways</td>
+              <td>Dubai → Doha</td>
+              <td>10 Apr 2024</td>
+              <td>On Time</td>
+              <td><span class="status time">On Time</span></td>
+              <td>
+                <button class="btn edit">Edit</button>
+                <button class="btn delete">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>BA215</td>
+              <td>British Airways</td>
+              <td>CAI → JFK</td>
+              <td>09 Apr 2024</td>
+              <td>Delayed</td>
+              <td><span class="status delay">Delayed</span></td>
+              <td>
+                <button class="btn edit">Edit</button>
+                <button class="btn delete">Delete</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>EK204</td>
+              <td>Emirates</td>
+              <td>DXB → CDG</td>
+              <td>08 Apr 2024</td>
+              <td>Confirmed</td>
+              <td><span class="status ok">Confirmed</span></td>
+              <td>
+                <button class="btn edit">Edit</button>
+                <button class="btn delete">Delete</button>
+              </td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </main>
+  </div>
+  <script src="flights.js"></script>
+</body>
+
+</html>

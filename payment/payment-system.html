@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Airways Payment System</title>
+    <link rel="stylesheet" href="payment_style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-icon">✈</span>
+                <span><span style="color: black;">AIRO</span> <span style="color: aqua;">AUX</span></span>
+            </div>
+            <div class="steps">
+                <span class="step completed">Flight</span>
+                <span class="step completed">Passenger</span>
+                <span class="step completed">Extras</span>
+                <span class="step active">Payment</span>
+            </div>
+        </div>
+
+        <!-- Payment Page -->
+        <div id="paymentPage">
+            <div class="main-content">
+                <div class="payment-section">
+                    <h2>Payment Method</h2>
+
+                    <div class="payment-methods">
+                        <div class="payment-method selected" data-method="card">
+                            <span class="payment-icon">💳</span>
+                            <span class="payment-label">Credit / Debit Card</span>
+                            <span class="visa-badge">VISA</span>
+                        </div>
+                        <div class="payment-method" data-method="paypal">
+                            <span class="payment-icon">🅿️</span>
+                            <span class="payment-label">PayPal</span>
+                        </div>
+                        <div class="payment-method" data-method="applepay">
+                            <span class="payment-icon">🍎</span>
+                            <span class="payment-label">ApplePay</span>
+                        </div>
+                    </div>
+
+                    <!-- Credit Card Form -->
+                    <div id="cardForm" class="payment-form-container active">
+                        <div class="card-section">
+                            <div class="card-visual">
+                                <div class="card-chip"></div>
+                                <div class="card-number-display" id="displayCardNumber">1234 5678 9012 3456</div>
+                                <div class="card-bottom">
+                                    <div class="card-holder">
+                                        <div class="card-label">Cardholder Name</div>
+                                        <div class="card-value" id="displayCardName">AHMED MOHAMED</div>
+                                    </div>
+                                    <div>
+                                        <div class="card-label">Expiry</div>
+                                        <div class="card-value" id="displayExpiry">09/26</div>
+                                    </div>
+                                </div>
+                                <div class="card-logos">
+                                    <div class="card-logo" style="background: linear-gradient(135deg, #FF6B00, #FF8800);">MC</div>
+                                    <div class="card-logo" style="background: linear-gradient(135deg, #FF6B00, #FF8800);">MC</div>
+                                </div>
+                            </div>
+
+                            <div class="card-inputs">
+                                <div class="form-group">
+                                    <label>Card Number</label>
+                                    <input type="text" id="cardNumber" placeholder="1234 5678 9012 3456" maxlength="19">
+                                </div>
+                                <div class="form-group">
+                                    <label>Cardholder Name</label>
+                                    <input type="text" id="cardName" placeholder="For Example: Ahmed Shaban">
+                                </div>
+                                <div class="form-row">
+                                    <div class="form-group">
+                                        <label>Expiry Date</label>
+                                        <input type="text" id="expiry" placeholder="09/26" maxlength="5">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>CVV</label>
+                                        <input type="text" id="cvv" placeholder="123" maxlength="3">
+                                        <div class="cvv-hint">Last 3 digits on the back</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="billing-section">
+                            <h3>Billing Address</h3>
+                            <div class="form-group" style="margin-bottom: 20px;">
+                                <label>Country</label>
+                               <div id="country">
+                                    <option value="us">United States</option>
+                                    <option value="egypt">Egypt</option>
+                                    <option value="saudi">Saudi Arabia</option>
+                                    <option value="uae">UAE</option>
+                               </div>
+                            </div>
+                            <div class="billing-row">
+                                <div class="form-group">
+                                    <label>City</label>
+                                    <input type="text" id="city" placeholder="City">
+                                </div>
+                                <div class="form-group">
+                                    <label>ZIP Code</label>
+                                    <input type="text" id="zip" placeholder="****">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="secure-badge">
+                            <span class="secure-icon">🔒</span>
+                            <span class="secure-text">Secure Payment<br>Your data is encrypted and securely processed.</span>
+                        </div>
+
+                        <button class="btn-pay" onclick="processPayment()">Pay $0.00</button>
+                    </div>
+
+                    <!-- PayPal Form -->
+                    <div id="paypalForm" class="payment-form-container">
+                        <div class="paypal-container">
+                            <div class="paypal-logo">🅿️</div>
+                            <h3>Pay with PayPal</h3>
+                            <p>You'll be redirected to PayPal to complete your payment securely</p>
+                            <div class="form-group">
+                                <label>PayPal Email</label>
+                                <input type="email" id="paypalEmail" placeholder="your@email.com">
+                            </div>
+                            <button class="btn-pay" onclick="processPayment()">Continue to PayPal</button>
+                        </div>
+                    </div>
+
+                    <!-- Apple Pay Form -->
+                    <div id="applepayForm" class="payment-form-container">
+                        <div class="digital-pay-container">
+                            <div class="digital-pay-icon">🍎</div>
+                            <h3>Apple Pay</h3>
+                            <p>Use your device's digital wallet for quick and secure checkout</p>
+                            <button class="btn-pay" onclick="processPayment()">Pay $0.00</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Order Summary -->
+                <div class="summary-section">
+                    <div class="summary-header">
+                        <h2>Order Summary</h2>
+                    </div>
+
+                    <div class="flight-route">
+                        <div>
+                            <div class="airport-code">JFK</div>
+                        </div>
+                        <div class="plane-icon">✈</div>
+                        <div>
+                            <div class="airport-code" id="destCode">---</div>
+                        </div>
+                        <div style="font-size: 20px;">✈</div>
+                    </div>
+
+                    <div class="flight-details">
+                        <div class="flight-date">Wed, May 22</div>
+                        <div class="flight-time">8:00AM — 9:45PM</div>
+                        <div class="flight-class">
+                            <span>👤</span>
+                            <span>Adult</span>
+                            <span style="margin-left: auto; font-weight: 600;">Premium</span>
+                        </div>
+                    </div>
+
+                    <div class="price-details">
+                        <div class="price-row">
+                            <span>Flight</span>
+                            <span class="price-value" id="summaryFlight">$0.00</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Taxes & Fees</span>
+                            <span class="price-value" id="summaryTaxes">$0.00</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Seat Selection</span>
+                            <span class="price-value" id="summarySeat">$30.00</span>
+                        </div>
+                        <div class="price-row">
+                            <span>Baggage</span>
+                            <span class="price-value" id="summaryBaggage">$8.00</span>
+                        </div>
+                    </div>
+
+                    <div class="total-section">
+                        <div class="total-row">
+                            <span>Total</span>
+                            <span id="summaryTotal">$0.00</span>
+                        </div>
+                    </div>
+
+                    <div class="payment-providers">
+                        <div class="provider-logo">VISA</div>
+                        <div class="provider-logo" style="background: linear-gradient(135deg, #FF6B00, #FF8800); color: white;">MC</div>
+                        <div class="provider-logo" style="background: #016FD0; color: white;">AMEX</div>
+                        <div class="provider-logo" style="background: #003087; color: white;">PP</div>
+                    </div>
+
+                    <div class="secure-footer">
+                        Your data is encrypted and securely processed.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Page -->
+        <div id="loadingPage" class="hidden">
+            <div class="payment-section" style="max-width: 600px; margin: 0 auto;">
+                <div class="loading-screen">
+                    <div class="spinner"></div>
+                    <h2>Verifying Payment...</h2>
+                    <p>Please wait while we verify your payment information</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Success Page -->
+        <div id="successPage" class="hidden">
+            <div class="payment-section" style="max-width: 800px; margin: 0 auto;">
+                <div class="status-screen">
+                    <div class="status-icon success-icon">✓</div>
+                    <h2 class="status-title">Payment Successful!</h2>
+                    <p class="status-message">Your payment has been processed and your booking is confirmed. Thank you for choosing Airways!</p>
+
+                    <div class="details-box">
+                        <div class="detail-row">
+                            <span class="detail-label">Passenger Name</span>
+                            <span class="detail-value" id="successName"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Transaction ID</span>
+                            <span class="detail-value" id="transactionId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Amount Paid</span>
+                            <span class="detail-value" id="successAmount">$0.00</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Date</span>
+                            <span class="detail-value" id="paymentDate"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Payment Method</span>
+                            <span class="detail-value" id="paymentMethod"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Status</span>
+                            <span class="detail-value" style="color: #10B981;">Confirmed ✓</span>
+                        </div>
+                    </div>
+
+                    <button class="btn-action" onclick="showTicket()">View Ticket</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Failed Page -->
+        <div id="failedPage" class="hidden">
+            <div class="payment-section" style="max-width: 700px; margin: 0 auto;">
+                <div class="status-screen">
+                    <div class="status-icon failed-icon">✗</div>
+                    <h2 class="status-title">Payment Failed</h2>
+                    <p class="status-message">Sorry, there was an error processing your payment. Please check your card information and try again.</p>
+
+                    <div class="details-box">
+                        <div class="detail-row">
+                            <span class="detail-label">Failure Reason</span>
+                            <span class="detail-value" style="color: #EF4444;">Invalid card information</span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Attempt Number</span>
+                            <span class="detail-value" id="attemptId"></span>
+                        </div>
+                        <div class="detail-row">
+                            <span class="detail-label">Time</span>
+                            <span class="detail-value" id="failedTime"></span>
+                        </div>
+                    </div>
+
+                    <button class="btn-action" onclick="retryPayment()">Try Again</button>
+                    <button class="btn-action btn-secondary" onclick="cancelPayment()">Cancel</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ticket Page -->
+        <div id="ticketPage" class="hidden">
+            <div class="ticket">
+                <div class="ticket-header">
+                    <h1>✈ AIRWAYS</h1>
+                    <h3>Electronic Ticket</h3>
+                </div>
+                <div class="ticket-body">
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Passenger Name</div>
+                            <div class="ticket-value" id="ticketName"></div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div class="ticket-label">Booking Number</div>
+                            <div class="ticket-value" id="ticketBooking"></div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">From</div>
+                            <div class="ticket-value" style="font-size: 32px;">JFK</div>
+                            <div style="color: #6B7280; font-size: 14px;">New York</div>
+                        </div>
+                        <div style="text-align: center; color: #3B82F6; font-size: 30px;">✈</div>
+                        <div style="text-align: left;">
+                            <div class="ticket-label">To</div>
+                            <div class="ticket-value" id="ticketDest" style="font-size: 32px;">---</div>
+                            <div style="color: #6B7280; font-size: 14px;" id="ticketDestFull"></div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Date</div>
+                            <div class="ticket-value">May 22, 2024</div>
+                        </div>
+                        <div>
+                            <div class="ticket-label">Time</div>
+                            <div class="ticket-value">8:00 AM</div>
+                        </div>
+                    </div>
+
+                    <div class="ticket-row">
+                        <div>
+                            <div class="ticket-label">Class</div>
+                            <div class="ticket-value">Premium</div>
+                        </div>
+                        <div>
+                            <div class="ticket-label">Seat</div>
+                            <div class="ticket-value">12A</div>
+                        </div>
+                        <div style="text-align: left;">
+                            <div class="ticket-label">Gate</div>
+                            <div class="ticket-value">A23</div>
+                        </div>
+                    </div>
+
+                    <div class="barcode">
+                        <div class="barcode-lines">
+                            <div class="barcode-line" style="height: 40px;"></div>
+                            <div class="barcode-line"></div>
+                            <div class="barcode-line" style="height: 35px;"></div>
+                            <div class="barcode-line"></div>
+                            <div class="barcode-line" style="height: 50px;"></div>
+                            <div class="barcode-line" style="height: 30px;"></div>
+                            <div class="barcode-line"></div>
+                            <div class="barcode-line" style="height: 45px;"></div>
+                            <div class="barcode-line"></div>
+                            <div class="barcode-line" style="height: 35px;"></div>
+                        </div>
+                        <div class="barcode-number" id="barcodeNumber"></div>
+                    </div>
+
+                    <div style="text-align: center; margin-top: 30px;">
+                        <button class="btn-action" onclick="window.print()">Print Ticket</button>
+                        <button class="btn-action" onclick="downloadTicket()">Download PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="payment.js"></script>
+</body>
+</html>
